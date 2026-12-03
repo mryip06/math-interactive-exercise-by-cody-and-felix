@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>數學互動練習庫 by Cody Wong</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f4f6f8;
+            color: #333;
+            padding: 40px 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            flex: 1;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            color: #3b36db;
+            margin-bottom: 12px;
+        }
+
+        header h1 .author-tag {
+            font-size: 1.3rem;
+            color: #555;
+            font-weight: normal;
+            margin-left: 8px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .contact {
+            color: #555;
+            font-size: 0.95rem;
+        }
+
+        .contact a {
+            color: #3b36db;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .contact a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive Grid for Cards */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        /* Card Style */
+        .card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border: 1px solid #e1e4e8;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h2 {
+            font-size: 1.25rem;
+            color: #3b36db;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        /* Button Style */
+        .btn {
+            display: inline-block;
+            background-color: #eeefff;
+            color: #3b36db;
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-align: center;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #3b36db;
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧮 數學互動練習庫 <span class="author-tag">by Cody Wong and Felix Yip</span></h1>
+            <p class="subtitle">無限隨機題庫 • 多項選擇題 • 即時解題解析</p>
+            <p class="contact">如有意見，請電郵 <a href="mailto:mryip06@gmail.com">mryip06@gmail.com</a></p>
+        </header>
+
+        <main class="grid-container">
+            <!-- 卡片 1 -->
+            <div class="card">
+                <h2>1. 樓宇按揭計算互動練習與測驗</h2>
+                <p>練習房屋按揭貸款計算，涵蓋每月供款、利息支出及還款年期規劃等實用財務數學。</p>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="btn">開始練習 →</a>
+            </div>
+
+            <!-- 卡片 2 -->
+            <div class="card">
+                <h2>2. 函數與求值自主測驗</h2>
+                <p>掌握函數概念與符號表示法，練習代入不同數值及代數式進行函數求值計算。</p>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="btn">開始練習 →</a>
+            </div>
+
+            <!-- 卡片 3 -->
+            <div class="card">
+                <h2>3. 指數定律與科學記數法互動練習</h2>
+                <p>練習同底數乘除、冪的乘方、零指數與負指數定律，以及科學記數法的轉換與運算。</p>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="btn">開始練習 →</a>
+            </div>
+
+            <!-- 卡片 4 -->
+            <div class="card">
+                <h2>4. 二元一次聯立方程式</h2>
+                <p>練習運用代入消元法與加減消元法解聯立二元一次方程，建立穩固的代數解題技巧。</p>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="btn">開始練習 →</a>
+            </div>
+
+            <!-- 卡片 5 -->
+            <div class="card">
+                <h2>5. 薪俸稅計算互動練習與測驗</h2>
+                <p>練習香港薪俸稅計算，涵蓋全年總收入、免稅額及扣除額、應課稅入息實額及稅款計算。</p>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="btn">開始練習 →</a>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
