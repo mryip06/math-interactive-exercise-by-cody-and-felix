@@ -5,6 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>數學互動練習庫 by Cody Wong</title>
     <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
         * {
             box-sizing: border-box;
             margin: 0;
@@ -30,7 +34,7 @@
 
         header {
             text-align: center;
-            margin-bottom: 40px;
+            margin-bottom: 30px;
         }
 
         header h1 {
@@ -55,6 +59,7 @@
         .contact {
             color: #555;
             font-size: 0.95rem;
+            margin-bottom: 20px;
         }
 
         .contact a {
@@ -65,6 +70,83 @@
 
         .contact a:hover {
             text-decoration: underline;
+        }
+
+        /* Quick Navigation Bar */
+        .nav-bar {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            display: inline-block;
+            background-color: #3b36db;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 10px 24px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            box-shadow: 0 4px 10px rgba(59, 54, 219, 0.2);
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .nav-btn:hover {
+            background-color: #2c28b5;
+            transform: translateY(-2px);
+        }
+
+        .nav-btn.secondary {
+            background-color: #ffffff;
+            color: #3b36db;
+            border: 2px solid #3b36db;
+            box-shadow: none;
+        }
+
+        .nav-btn.secondary:hover {
+            background-color: #eeefff;
+        }
+
+        /* Section Header */
+        .section-block {
+            margin-bottom: 60px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #e1e4e8;
+            padding-bottom: 12px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .section-title {
+            font-size: 1.6rem;
+            color: #222;
+            font-weight: 700;
+        }
+
+        .jump-link {
+            display: inline-block;
+            background-color: #e2e8f0;
+            color: #334155;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .jump-link:hover {
+            background-color: #3b36db;
+            color: #ffffff;
         }
 
         /* Responsive Grid for Cards */
@@ -124,9 +206,29 @@
             background-color: #3b36db;
             color: #ffffff;
         }
+
+        /* Extended Math Section Accent */
+        .extended-section .card h2 {
+            color: #0d9488;
+        }
+
+        .extended-section .btn {
+            background-color: #ccfbf1;
+            color: #0f766e;
+        }
+
+        .extended-section .btn:hover {
+            background-color: #0d9488;
+            color: #ffffff;
+        }
+
+        .back-to-top-container {
+            text-align: center;
+            margin-top: 32px;
+        }
     </style>
 </head>
-<body>
+<body id="top">
     <div class="container">
         <header>
             <h1>🧮 數學互動練習庫 <span class="author-tag">by Cody Wong and Felix Yip</span></h1>
@@ -134,112 +236,147 @@
             <p class="contact">如有意見，請電郵 <a href="mailto:mryip06@gmail.com">mryip06@gmail.com</a></p>
         </header>
 
-        <main class="grid-container">
-            <!-- 卡片 1 -->
-            <div class="card">
-                <h2>1. 樓宇按揭計算互動練習與測驗</h2>
-                <p>練習房屋按揭貸款計算，涵蓋每月供款、利息支出及還款年期規劃等實用財務數學。</p>
-                <a href="https://mryip06.github.io/mortgage-by-cody/" target="_blank" rel="noopener noreferrer" class="btn">開始練習 →</a>
+        <!-- 快速導覽按鈕 -->
+        <nav class="nav-bar">
+            <a href="#core-math" class="nav-btn secondary">數學部分</a>
+            <a href="#extended-math" class="nav-btn">延伸數學 ↓</a>
+        </nav>
+
+        <!-- 第一部分：數學 -->
+        <section id="core-math" class="section-block">
+            <div class="section-header">
+                <h2 class="section-title">📘 數學部分</h2>
+                <a href="#extended-math" class="jump-link">前往延伸數學 ↓</a>
             </div>
 
-            <!-- 卡片 2 -->
-            <div class="card">
-                <h2>2. 函數與求值自主測驗</h2>
-                <p>掌握函數概念與符號表示法，練習代入不同數值及代數式進行函數求值計算。</p>
-                <a href="https://mryip06.github.io/function-exercise-by-cody/" target="_blank" rel="noopener noreferrer" class="btn">開始練習 →</a>
+            <main class="grid-container">
+                <!-- 卡片 1 -->
+                <div class="card">
+                    <h2>1. 樓宇按揭計算互動練習與測驗</h2>
+                    <p>練習房屋按揭貸款計算，涵蓋每月供款、利息支出及還款年期規劃等實用財務數學。</p>
+                    <a href="https://mryip06.github.io/mortgage-by-cody/" target="_blank" rel="noopener noreferrer" class="btn">開始練習 →</a>
+                </div>
+
+                <!-- 卡片 2 -->
+                <div class="card">
+                    <h2>2. 函數與求值自主測驗</h2>
+                    <p>掌握函數概念與符號表示法，練習代入不同數值及代數式進行函數求值計算。</p>
+                    <a href="https://mryip06.github.io/function-exercise-by-cody/" target="_blank" rel="noopener noreferrer" class="btn">開始練習 →</a>
+                </div>
+
+                <!-- 卡片 3 -->
+                <div class="card">
+                    <h2>3. 指數定律與科學記數法互動練習</h2>
+                    <p>練習同底數乘除、冪的乘方、零指數與負指數定律，以及科學記數法的轉換與運算。</p>
+                    <a href="https://mryip06.github.io/index-law-and-sci-notation-exercise-by-cody/" target="_blank" rel="noopener noreferrer" class="btn">開始練習 →</a>
+                </div>
+
+                <!-- 卡片 4 -->
+                <div class="card">
+                    <h2>4. 二元一次聯立方程式</h2>
+                    <p>練習運用代入消元法與加減消元法解聯立二元一次方程，建立穩固的代數解題技巧。</p>
+                    <a href="https://mryip06.github.io/simultaneous-linear-equations-exercise-by-cody/" target="_blank" rel="noopener noreferrer" class="btn">開始練習 →</a>
+                </div>
+
+                <!-- 卡片 5 -->
+                <div class="card">
+                    <h2>5. 薪俸稅計算互動練習與測驗</h2>
+                    <p>練習香港薪俸稅計算，涵蓋全年總收入、免稅額及扣除額、應課稅入息實額及稅款計算。</p>
+                    <a href="https://mryip06.github.io/salary-tax-by-cody/" target="_blank" rel="noopener noreferrer" class="btn">開始練習 →</a>
+                </div>
+
+                <!-- 卡片 6 -->
+                <div class="card">
+                    <h2>6. 一元一次方程互動練習</h2>
+                    <p>練習解一元一次方程，涵蓋移項、去括號及分母運算等基礎代數解題步驟。</p>
+                    <a href="https://mryip06.github.io/linear-equation-in-one-unknown/" target="_blank" rel="noopener noreferrer" class="btn">開始練習 →</a>
+                </div>
+
+                <!-- 卡片 7 -->
+                <div class="card">
+                    <h2>7. 投資與現值計算互動練習</h2>
+                    <p>練習貨幣時間值概念，涵蓋複利計算、現值（Present Value）及未來值（Future Value）等財務投資分析。</p>
+                    <a href="https://mryip06.github.io/investment-and-pv/" target="_blank" rel="noopener noreferrer" class="btn">開始練習 →</a>
+                </div>
+
+                <!-- 卡片 8 -->
+                <div class="card">
+                    <h2>8. 近似值與數值估算</h2>
+                    <p>練習捨入法、有效數字及各類數值估算策略，提升日常及數學問題中的快速估計與誤差判斷能力。</p>
+                    <a href="https://mryip06.github.io/approximation-and-estimation/" target="_blank" rel="noopener noreferrer" class="btn">開始練習 →</a>
+                </div>
+
+                <!-- 卡片 9 -->
+                <div class="card">
+                    <h2>9. 日常生活中的百分數</h2>
+                    <p>練習折扣、盈虧、百分數增減及單利息與複利息等應用題，掌握生活中常見的百分數計算。</p>
+                    <a href="https://mryip06.github.io/percentage/" target="_blank" rel="noopener noreferrer" class="btn">開始練習 →</a>
+                </div>
+
+                <!-- 卡片 10 -->
+                <div class="card">
+                    <h2>10. 盈利及虧蝕、股票與以股代息</h2>
+                    <p>練習成本、售價、盈虧百分率、股票買賣交易及以股代息等實用商業與投資計算。</p>
+                    <a href="https://mryip06.github.io/profit-and-loss-shares/" target="_blank" rel="noopener noreferrer" class="btn">開始練習 →</a>
+                </div>
+
+                <!-- 卡片 11 -->
+                <div class="card">
+                    <h2>11. 單利息與複利息計算互動練習</h2>
+                    <p>練習本金、利率、年期與本利和之間的關係，掌握單利息及不同複利計算期的財務運算。</p>
+                    <a href="https://mryip06.github.io/interest/" target="_blank" rel="noopener noreferrer" class="btn">開始練習 →</a>
+                </div>
+
+                <!-- 卡片 12 -->
+                <div class="card">
+                    <h2>12. 差餉與地租計算互動練習</h2>
+                    <p>練習香港物業應課差餉租值、差餉徵收率及地租計算，了解每季應繳物業稅項的實用概念。</p>
+                    <a href="https://mryip06.github.io/rates/" target="_blank" rel="noopener noreferrer" class="btn">開始練習 →</a>
+                </div>
+
+                <!-- 卡片 13 -->
+                <div class="card">
+                    <h2>13. 資產折舊計算互動練習</h2>
+                    <p>練習資產隨時間貶值的計算方法，涵蓋固定折舊率（餘額遞減法）及帳面淨值等實用商業數學。</p>
+                    <a href="https://mryip06.github.io/depre/" target="_blank" rel="noopener noreferrer" class="btn">開始練習 →</a>
+                </div>
+
+                <!-- 卡片 14 -->
+                <div class="card">
+                    <h2>14. 排列與組合互動練習</h2>
+                    <p>練習乘法法則、排列（Permutation）與組合（Combination）計算，掌握不同計數原理及應用題。</p>
+                    <a href="https://mryip06.github.io/combination-and-permutation-by-cody/" target="_blank" rel="noopener noreferrer" class="btn">開始練習 →</a>
+                </div>
+
+                <!-- 卡片 15 -->
+                <div class="card">
+                    <h2>15. 概率互動練習</h2>
+                    <p>練習基礎概率計算、條件概率、加法及乘法定律等概念，提升分析隨機事件的能力。</p>
+                    <a href="https://mryip06.github.io/probability-by-cody/" target="_blank" rel="noopener noreferrer" class="btn">開始練習 →</a>
+                </div>
+            </main>
+        </section>
+
+        <!-- 第二部分：延伸數學 -->
+        <section id="extended-math" class="section-block extended-section">
+            <div class="section-header">
+                <h2 class="section-title">📐 延伸數學部分</h2>
+                <a href="#top" class="jump-link">↑ 返回數學部分</a>
             </div>
 
-            <!-- 卡片 3 -->
-            <div class="card">
-                <h2>3. 指數定律與科學記數法互動練習</h2>
-                <p>練習同底數乘除、冪的乘方、零指數與負指數定律，以及科學記數法的轉換與運算。</p>
-                <a href="https://mryip06.github.io/index-law-and-sci-notation-exercise-by-cody/" target="_blank" rel="noopener noreferrer" class="btn">開始練習 →</a>
+            <div class="grid-container">
+                <!-- 延伸數學 卡片 1 -->
+                <div class="card">
+                    <h2>1. 坐標幾何互動練習</h2>
+                    <p>練習平面直角坐標系中的距離公式、中點公式、斜率及直線方程等核心坐標幾何計算與應用。</p>
+                    <a href="https://mryip06.github.io/coordinate-geometry-by-cody/" target="_blank" rel="noopener noreferrer" class="btn">開始練習 →</a>
+                </div>
             </div>
 
-            <!-- 卡片 4 -->
-            <div class="card">
-                <h2>4. 二元一次聯立方程式</h2>
-                <p>練習運用代入消元法與加減消元法解聯立二元一次方程，建立穩固的代數解題技巧。</p>
-                <a href="https://mryip06.github.io/simultaneous-linear-equations-exercise-by-cody/" target="_blank" rel="noopener noreferrer" class="btn">開始練習 →</a>
+            <div class="back-to-top-container">
+                <a href="#top" class="nav-btn secondary">↑ 返回最頂部（數學部分）</a>
             </div>
-
-            <!-- 卡片 5 -->
-            <div class="card">
-                <h2>5. 薪俸稅計算互動練習與測驗</h2>
-                <p>練習香港薪俸稅計算，涵蓋全年總收入、免稅額及扣除額、應課稅入息實額及稅款計算。</p>
-                <a href="https://mryip06.github.io/salary-tax-by-cody/" target="_blank" rel="noopener noreferrer" class="btn">開始練習 →</a>
-            </div>
-
-            <!-- 卡片 6 -->
-            <div class="card">
-                <h2>6. 一元一次方程互動練習</h2>
-                <p>練習解一元一次方程，涵蓋移項、去括號及分母運算等基礎代數解題步驟。</p>
-                <a href="https://mryip06.github.io/linear-equation-in-one-unknown/" target="_blank" rel="noopener noreferrer" class="btn">開始練習 →</a>
-            </div>
-
-            <!-- 卡片 7 -->
-            <div class="card">
-                <h2>7. 投資與現值計算互動練習</h2>
-                <p>練習貨幣時間值概念，涵蓋複利計算、現值（Present Value）及未來值（Future Value）等財務投資分析。</p>
-                <a href="https://mryip06.github.io/investment-and-pv/" target="_blank" rel="noopener noreferrer" class="btn">開始練習 →</a>
-            </div>
-
-            <!-- 卡片 8 -->
-            <div class="card">
-                <h2>8. 近似值與數值估算</h2>
-                <p>練習捨入法、有效數字及各類數值估算策略，提升日常及數學問題中的快速估計與誤差判斷能力。</p>
-                <a href="https://mryip06.github.io/approximation-and-estimation/" target="_blank" rel="noopener noreferrer" class="btn">開始練習 →</a>
-            </div>
-
-            <!-- 卡片 9 -->
-            <div class="card">
-                <h2>9. 日常生活中的百分數</h2>
-                <p>練習折扣、盈虧、百分數增減及單利息與複利息等應用題，掌握生活中常見的百分數計算。</p>
-                <a href="https://mryip06.github.io/percentage/" target="_blank" rel="noopener noreferrer" class="btn">開始練習 →</a>
-            </div>
-
-            <!-- 卡片 10 -->
-            <div class="card">
-                <h2>10. 盈利及虧蝕、股票與以股代息</h2>
-                <p>練習成本、售價、盈虧百分率、股票買賣交易及以股代息等實用商業與投資計算。</p>
-                <a href="https://mryip06.github.io/profit-and-loss-shares/" target="_blank" rel="noopener noreferrer" class="btn">開始練習 →</a>
-            </div>
-
-            <!-- 卡片 11 -->
-            <div class="card">
-                <h2>11. 單利息與複利息計算互動練習</h2>
-                <p>練習本金、利率、年期與本利和之間的關係，掌握單利息及不同複利計算期的財務運算。</p>
-                <a href="https://mryip06.github.io/interest/" target="_blank" rel="noopener noreferrer" class="btn">開始練習 →</a>
-            </div>
-
-            <!-- 卡片 12 -->
-            <div class="card">
-                <h2>12. 差餉與地租計算互動練習</h2>
-                <p>練習香港物業應課差餉租值、差餉徵收率及地租計算，了解每季應繳物業稅項的實用概念。</p>
-                <a href="https://mryip06.github.io/rates/" target="_blank" rel="noopener noreferrer" class="btn">開始練習 →</a>
-            </div>
-
-            <!-- 卡片 13 -->
-            <div class="card">
-                <h2>13. 資產折舊計算互動練習</h2>
-                <p>練習資產隨時間貶值的計算方法，涵蓋固定折舊率（餘額遞減法）及帳面淨值等實用商業數學。</p>
-                <a href="https://mryip06.github.io/depre/" target="_blank" rel="noopener noreferrer" class="btn">開始練習 →</a>
-            </div>
-
-            <!-- 卡片 14 -->
-            <div class="card">
-                <h2>14. 排列與組合互動練習</h2>
-                <p>練習乘法法則、排列（Permutation）與組合（Combination）計算，掌握不同計數原理及應用題。</p>
-                <a href="https://mryip06.github.io/combination-and-permutation-by-cody/" target="_blank" rel="noopener noreferrer" class="btn">開始練習 →</a>
-            </div>
-
-            <!-- 卡片 15 -->
-            <div class="card">
-                <h2>15. 概率互動練習</h2>
-                <p>練習基礎概率計算、條件概率、加法及乘法定律等概念，提升分析隨機事件的能力。</p>
-                <a href="https://mryip06.github.io/probability-by-cody/" target="_blank" rel="noopener noreferrer" class="btn">開始練習 →</a>
-            </div>
-        </main>
+        </section>
     </div>
 </body>
 </html>
